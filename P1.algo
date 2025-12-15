@@ -1,0 +1,189 @@
+ALGORITHM SommeElementsDistincts
+VAR
+    T1, T2 : tableaux d'entiers
+    i, j : entiers
+    somme : entier
+    trouve : booléen
+BEGIN 
+    somme ← 0
+
+    // Parcours du premier tableau
+    FOR i FROM 0 TO T1.lenght-1 STEP 1 DO
+        trouve ← Faux
+        FOR j FROM O TO T2.lenght-1 STEP 1 DO
+            IF T1[i] = T2[j] THAN
+                trouve ← Vrai;
+                break
+            ENDIF
+        ENDFOR
+        IF trouve = Faux THAN
+            somme ← somme + T1[i]
+        ENDIF
+    ENDFOR
+
+    // Parcours du deuxième tableau
+    FOR i FROM 0 TO T2.lenght-1 STEP 1 DO
+        trouve ← Faux
+        FOR j FROM 0 TO T1.lenght-1  STEP 1 DO
+            IF T2[i] = T1[j] THAN
+                trouve ← Vrai;
+                break
+            ENDIF
+        ENDFOR
+        IF trouve = Faux alors
+            somme ← somme + T2[i]
+        ENDIF
+    ENDFOR
+
+    Afficher somme
+END
+
+
+
+// ============================================================
+// QUESTION 1 : Procédure de calcul du produit scalaire
+// ============================================================
+
+PROCEDURE dot_product(v1: TABLEAU[1..m] DE REEL, 
+                      v 2: TABLEAU[1..m] DE REEL, 
+                      m: ENTIER,
+                      VAR ps: REEL)
+DEBUT
+    ps ← 0
+    POUR i DE 1 À m FAIRE
+        ps ← ps + v1[i] * v2[i]
+    FIN POUR
+FIN PROCEDURE
+
+
+// ============================================================
+// QUESTION 2 : Algorithme avec PROCEDURE
+// ============================================================
+
+ALGORITHME Orthogonalite_Vecteurs_Procedure
+VARIABLES
+    n: ENTIER              // Nombre de paires de vecteurs
+    m: ENTIER              // Dimension des vecteurs
+    i, j: ENTIER           // Indices de boucle
+    v1, v2: TABLEAU[1..100] DE REEL    // Vecteurs (dimension max 100)
+    ps: REEL               // Produit scalaire
+    epsilon: REEL          // Seuil de tolérance pour zéro
+    
+DEBUT
+    epsilon ← 0.0001       // Tolérance numérique
+    
+    ECRIRE("Entrez la dimension des vecteurs : ")
+    LIRE(m)
+    
+    ECRIRE("Entrez le nombre de paires de vecteurs : ")
+    LIRE(n)
+    
+    POUR i DE 1 À n FAIRE
+        ECRIRE("=== Paire ", i, " ===")
+        
+        // Lecture du premier vecteur
+        ECRIRE("Entrez les ", m, " composantes du vecteur v1 : ")
+        POUR j DE 1 À m FAIRE
+            LIRE(v1[j])
+        FIN POUR
+        
+        // Lecture du deuxième vecteur
+        ECRIRE("Entrez les ", m, " composantes du vecteur v2 : ")
+        POUR j DE 1 À m FAIRE
+            LIRE(v2[j])
+        FIN POUR
+        
+        // Calcul du produit scalaire via la procédure
+        dot_product(v1, v2, m, ps)
+        
+        // Vérification de l'orthogonalité
+        ECRIRE("Produit scalaire = ", ps)
+        SI ABS(ps) < epsilon ALORS
+            ECRIRE("Les vecteurs sont ORTHOGONAUX")
+        SINON
+            ECRIRE("Les vecteurs ne sont PAS orthogonaux")
+        FIN SI
+        ECRIRE("")
+    FIN POUR
+FIN
+
+
+// ============================================================
+// QUESTION 3 : Algorithme avec FONCTION
+// ============================================================
+
+FONCTION dot_product_fonction(v1: TABLEAU[1..m] DE REEL, 
+                               v2: TABLEAU[1..m] DE REEL, 
+                               m: ENTIER): REEL
+VARIABLES
+    ps: REEL
+    i: ENTIER
+DEBUT
+    ps ← 0
+    POUR i DE 1 À m FAIRE
+        ps ← ps + v1[i] * v2[i]
+    FIN POUR
+    RETOURNER ps
+FIN FONCTION
+
+
+ALGORITHME Orthogonalite_Vecteurs_Fonction
+VARIABLES
+    n: ENTIER              // Nombre de paires de vecteurs
+    m: ENTIER              // Dimension des vecteurs
+    i, j: ENTIER           // Indices de boucle
+    v1, v2: TABLEAU[1..100] DE REEL    // Vecteurs
+    ps: REEL               // Produit scalaire
+    epsilon: REEL          // Seuil de tolérance
+    
+DEBUT
+    epsilon ← 0.0001
+    
+    ECRIRE("Entrez la dimension des vecteurs : ")
+    LIRE(m)
+    
+    ECRIRE("Entrez le nombre de paires de vecteurs : ")
+    LIRE(n)
+    
+    POUR i DE 1 À n FAIRE
+        ECRIRE("=== Paire ", i, " ===")
+        
+        // Lecture du premier vecteur
+        ECRIRE("Entrez les ", m, " composantes du vecteur v1 : ")
+        POUR j DE 1 À m FAIRE
+            LIRE(v1[j])
+        FIN POUR
+        
+        // Lecture du deuxième vecteur
+        ECRIRE("Entrez les ", m, " composantes du vecteur v2 : ")
+        POUR j DE 1 À m FAIRE
+            LIRE(v2[j])
+        FIN POUR
+        
+        // Calcul du produit scalaire via la fonction
+        ps ← dot_product_fonction(v1, v2, m)
+        
+        // Vérification de l'orthogonalité
+        ECRIRE("Produit scalaire = ", ps)
+        SI ABS(ps) < epsilon ALORS
+            ECRIRE("Les vecteurs sont ORTHOGONAUX")
+        SINON
+            ECRIRE("Les vecteurs ne sont PAS orthogonaux")
+        FIN SI
+        ECRIRE("")
+    FIN POUR
+FIN
+
+
+// ============================================================
+// EXEMPLE D'EXÉCUTION
+// ============================================================
+// Entrée :
+// Dimension : 3
+// Nombre de paires : 2
+// 
+// Paire 1: v1 = [1, 0, 0], v2 = [0, 1, 0]
+// Produit scalaire = 0 → ORTHOGONAUX
+//
+// Paire 2: v1 = [1, 2, 3], v2 = [2, 3, 4]
+// Produit scalaire = 1*2 + 2*3 + 3*4 = 20 → NON ORTHOGONAUX
